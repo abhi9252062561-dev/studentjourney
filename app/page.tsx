@@ -40,7 +40,7 @@ export default function HomePage() {
           href="/login"
           className="tap-target flex items-center justify-center gap-3 rounded-full bg-stone-950 px-5 py-4 text-base font-black text-white shadow-xl shadow-stone-300"
         >
-          Begin Ishvi's journey
+          Begin Ishvi&apos;s journey
           <ArrowRight className="h-5 w-5" />
         </Link>
       </section>

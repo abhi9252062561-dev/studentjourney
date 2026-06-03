@@ -26,10 +26,16 @@ const responseSchema = z.object({
 type ParentResponse = {
   response: string;
   created_at: string;
-  pla_questions?: {
-    category: string;
-    question: string;
-  } | null;
+  pla_questions?:
+    | {
+        category: string;
+        question: string;
+      }
+    | Array<{
+        category: string;
+        question: string;
+      }>
+    | null;
 };
 
 type Evidence = {
@@ -48,6 +54,14 @@ function fallbackPayload(month: string) {
     month,
     studentName: defaultStudent.name
   };
+}
+
+function parseModelOutput(output: string) {
+  try {
+    return JSON.parse(output);
+  } catch {
+    return null;
+  }
 }
 
 export async function POST(request: Request) {
@@ -78,8 +92,8 @@ export async function POST(request: Request) {
       .order("uploaded_at", { ascending: false })
       .limit(40);
 
-    responses = (responsesResult.data || []) as ParentResponse[];
-    evidence = (evidenceResult.data || []) as Evidence[];
+    responses = (responsesResult.data || []) as unknown as ParentResponse[];
+    evidence = (evidenceResult.data || []) as unknown as Evidence[];
   }
 
   const prompt = `Analyze these developmental observations for ${defaultStudent.name}.
@@ -118,7 +132,7 @@ Rules:
     }
   });
 
-  const parsed = responseSchema.safeParse(JSON.parse(completion.output_text));
+  const parsed = responseSchema.safeParse(parseModelOutput(completion.output_text));
   const insight = parsed.success
     ? parsed.data
     : {

@@ -100,7 +100,7 @@ export default function TimelinePage() {
     <AppShell title="Timeline" eyebrow="Structured memories">
       <section className="soft-card mb-5 rounded-[2.25rem] p-5">
         <h2 className="text-3xl font-black leading-tight tracking-[-0.05em] text-stone-950">
-          Ishvi's story, one signal at a time.
+          Ishvi&apos;s story, one signal at a time.
         </h2>
         <p className="mt-3 text-base font-semibold leading-7 text-stone-500">
           Weekly reflections, uploads, achievements, and AI summaries become a memory-oriented

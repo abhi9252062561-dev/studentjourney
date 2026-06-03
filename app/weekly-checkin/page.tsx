@@ -155,7 +155,7 @@ export default function WeeklyCheckinPage() {
             Reflection saved
           </h2>
           <p className="mt-3 text-base leading-7 text-stone-600">
-            You captured {selectedCount} signals from Ishvi's week. Small memories like these become
+            You captured {selectedCount} signals from Ishvi&apos;s week. Small memories like these become
             powerful over time.
           </p>
         </section>

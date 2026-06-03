@@ -66,7 +66,7 @@ export default function LoginPage() {
             Continue gently, without friction.
           </h1>
           <p className="mt-4 text-base leading-7 text-stone-600">
-            Save Ishvi's reflections privately with Supabase Auth. The MVP also includes a local
+            Save Ishvi&apos;s reflections privately with Supabase Auth. The MVP also includes a local
             demo mode for quick review.
           </p>
         </div>
